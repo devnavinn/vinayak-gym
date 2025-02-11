@@ -1,19 +1,16 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { v4 as uuidv4 } from "uuid";
 import { MenuIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Anek_Bangla } from "next/font/google";
-import { navLinks } from "@/constant";
+import { navLinks, NavLink } from "@/constant";
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
   SheetFooter,
   SheetClose,
 } from "@/components/ui/sheet";
@@ -43,7 +40,7 @@ const Navbar = () => {
           </span>
         </Link>
         <ul className="hidden lg:flex flex-row space-x-2 items-center">
-          {navLinks.map((link: any) => (
+          {navLinks.map((link: NavLink) => (
             <li key={uuidv4()}>
               <Link
                 className="p-2 rounded text-gray-700 dark:text-secondary hover:text-primary font-medium"
@@ -84,30 +81,31 @@ interface MobileMenuProps {
 const MobileMenu = ({ isOpen, setIsOpen }: MobileMenuProps) => {
   return (
     <Sheet open={isOpen} onOpenChange={() => setIsOpen(false)}>
-      <SheetContent side={"right"}>
-        <SheetTitle>
-          <h3>Vinayak</h3>
-        </SheetTitle>
-        <ul className="flex flex-col space-y-4 justify-center items-center my-4">
-          {navLinks.map((link: any) => (
-            <li key={uuidv4()}>
-              <SheetClose asChild>
-                <Link
-                  className="p-2 rounded text-gray-700 dark:text-secondary hover:text-primary font-medium"
-                  key={uuidv4()}
-                  href={link.href}
-                >
-                  {link.label}
-                </Link>
-              </SheetClose>
-            </li>
-          ))}
-        </ul>
-        <SheetFooter>
-          <SheetClose asChild>
-            <Button className="w-full bg-primary text-white">Register</Button>
-          </SheetClose>
-        </SheetFooter>
+      <SheetContent side="right">
+        <>
+          <SheetHeader>
+            <SheetTitle>Vinayak</SheetTitle>
+          </SheetHeader>
+          <ul className="flex flex-col space-y-4 justify-center items-center my-4">
+            {navLinks.map((link: NavLink) => (
+              <li key={uuidv4()}>
+                <SheetClose asChild>
+                  <Link
+                    className="p-2 rounded text-gray-700 dark:text-secondary hover:text-primary font-medium"
+                    href={link.href}
+                  >
+                    {link.label}
+                  </Link>
+                </SheetClose>
+              </li>
+            ))}
+          </ul>
+          <SheetFooter>
+            <SheetClose asChild>
+              <Button className="w-full bg-primary text-white">Register</Button>
+            </SheetClose>
+          </SheetFooter>
+        </>
       </SheetContent>
     </Sheet>
   );

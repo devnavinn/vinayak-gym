@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { v4 as uuidv4 } from "uuid";
 import Link from "next/link";
 import { Anek_Bangla } from "next/font/google";
