@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { Montserrat } from "next/font/google";
+import "../styles/globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-const geistSans = Geist({
+import { Toaster } from "@/components/ui/toaster";
+import Footer from "@/components/layout/footer";
+import Navbar from "@/components/layout/navbar";
+const montserrat = Montserrat({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -25,15 +23,18 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body>
+      <body className={`${montserrat.className}`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <Navbar />
+          <div className="min-h-screen">{children}</div>
+          <Footer />
         </ThemeProvider>
+        <Toaster />
       </body>
     </html>
   );
