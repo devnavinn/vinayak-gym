@@ -3,14 +3,18 @@ export interface NavLink {
     href: string;
 }
 
+export interface Gallery {
+    img: string,
+    alt: string
+}
 export const navLinks: NavLink[] = [
     {
         label: "Home",
         href: "/"
     },
     {
-        label: "Explore",
-        href: "#explore"
+        label: "Gallery",
+        href: "#gallery"
     },
     {
         label: "About Us",
@@ -25,3 +29,22 @@ export const navLinks: NavLink[] = [
         href: "#contactus"
     }
 ];
+
+export const galleryImg: Gallery[] = [
+    {
+        img: "/gallery-img1.jpeg",
+        alt: "vinayak-zym"
+    },
+    {
+        img: "/gallery-img2.jpeg",
+        alt: "vinayak-zym"
+    },
+    {
+        img: "/gallery-img1.jpeg",
+        alt: "vinayak-zym"
+    },
+    {
+        img: "/gallery-img2.jpeg",
+        alt: "vinayak-zym"
+    }
+]
