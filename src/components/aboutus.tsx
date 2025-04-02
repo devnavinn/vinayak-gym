@@ -62,11 +62,11 @@ const AboutUs = () => {
           Unleashing Strength, One Workout at a Time
         </motion.h1>
         <motion.p className="text-gray-600  my-5" variants={itemVariants}>
-          At Vinayak Gym, we are dedicated to helping you achieve your fitness
+          {`At Vinayak Gym, we are dedicated to helping you achieve your fitness
           goals with state-of-the-art equipment, expert trainers, and a
           motivating environment. Whether you're a beginner or a pro, we provide
           the support and space you need to push your limits and transform your
-          body.
+          body.`}
         </motion.p>
         <motion.div
           className="flex flex-row items-center space-x-5"
@@ -91,7 +91,7 @@ const AboutUs = () => {
           <div className="shrink-0"> 🔥</div>
           <div className="flex flex-col">
             <h2 className="text-xl md:text-2xl text-black font-semibold">
-              More Than a Gym, It's a Lifestyle
+              {` More Than a Gym, It's a Lifestyle`}
             </h2>
             <p className="text-sm md:text-base text-gray-600 ">
               We offer world-class facilities, personalized training programs,

@@ -14,7 +14,7 @@ import {
   SheetFooter,
   SheetClose,
 } from "@/components/ui/sheet";
-
+import Image from "next/image";
 const anek_bangla = Anek_Bangla({
   weight: ["400", "500", "600", "700"],
   style: ["normal"],
@@ -24,15 +24,10 @@ const anek_bangla = Anek_Bangla({
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   return (
-    <header className="sticky top-0 inset-x-0 p-5 z-20 bg-background">
-      <nav className=" max-w-7xl mx-auto flex justify-between">
+    <header className="sticky top-0 inset-x-0 px-5 py-2 z-20 bg-background">
+      <nav className=" max-w-7xl mx-auto flex justify-between items-center">
         <Link href={`/`} className="flex items-center">
-          {/* <Image
-            src="/assets/logo.svg"
-            alt="crowplan logo"
-            width={32}
-            height={32}
-          /> */}
+          <Image src="/logo.jpeg" alt="crowplan logo" width={50} height={50} />
           <span
             className={`ml-2 text-2xl md:text-3xl font-bold ${anek_bangla.className}`}
           >

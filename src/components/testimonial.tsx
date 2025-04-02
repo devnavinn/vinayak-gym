@@ -11,25 +11,21 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-interface CardProps {
-  name: string;
-  image: string;
-  review: string;
-  job: string;
-}
-const Testimonial = ({ t }: any) => {
+import { testmonialData, Testomonial } from "@/constant";
+
+const Testimonial = () => {
   return (
     <section
       id="testimonial"
       className="w-full max-w-7xl mx-auto px-4 py-12 md:py-16 max-sm:overflow-hidden"
     >
       <div className="max-w-xl mx-auto">
-        <h1 className="text-primary text-sm tracking-wide text-center font-bold ">
-          {t.h1}
-        </h1>
-        <h1 className="text-3xl md:text-4xl lg:text-5xl text-center font-semibold text-black my-5 leading-snug">
-          {t.h2}
-        </h1>
+        <h4 className="text-primary text-sm tracking-wide text-center font-bold ">
+          TESTIMONIAL
+        </h4>
+        <h2 className="text-3xl md:text-4xl lg:text-5xl text-center font-semibold text-black my-5 leading-snug">
+          What our customer say about us
+        </h2>
       </div>
       <Carousel
         plugins={[
@@ -40,7 +36,7 @@ const Testimonial = ({ t }: any) => {
       >
         <CarouselPrevious />
         <CarouselContent>
-          {t.items.map((item: any) => (
+          {testmonialData.map((item: Testomonial) => (
             <CarouselItem key={uuidv4()} className="basis-full md:basis-1/3">
               <Card {...item} />
             </CarouselItem>
@@ -54,11 +50,11 @@ const Testimonial = ({ t }: any) => {
 
 export default Testimonial;
 
-const Card = ({ name, review, image, job }: CardProps) => {
+const Card = ({ name, review, image, job }: Testomonial) => {
   return (
     <div className="flex flex-col  p-10 bg-secondaryBackground rounded-xl md:rounded-2xl lg:rounded-3xl">
       <StarRating starRating={5} />
-      <p className="text-sm md:text-base text-secondary font-medium my-5 ">
+      <p className="text-sm md:text-base text-gray-600 font-medium my-5 ">
         {review}
       </p>
       <div className="flex justify-between items-center">
@@ -72,7 +68,7 @@ const Card = ({ name, review, image, job }: CardProps) => {
           />
           <div>
             <h2 className="text-xl  text-black font-semibold">{name}</h2>
-            <p className="text-sm md:text-base text-secondary font-medium">
+            <p className="text-sm md:text-base text-gray-600 font-medium">
               {job}
             </p>
           </div>

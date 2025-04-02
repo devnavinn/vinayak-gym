@@ -1,9 +1,7 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 import React, { useRef } from "react";
 import { v4 as uuidv4 } from "uuid";
-import Image from "next/image";
-import Link from "next/link";
-import { MapPin } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { galleryImg, Gallery } from "@/constant";
 const containerVariants = {
@@ -21,6 +19,9 @@ const cardVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
+interface GalleryProps {
+  data: Gallery[];
+}
 const Explore = () => {
   return (
     <section
@@ -40,7 +41,7 @@ const Explore = () => {
 
 export default Explore;
 
-const ExploreCard = ({ data }: Gallery) => {
+const ExploreCard = ({ data }: GalleryProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
 
@@ -52,7 +53,7 @@ const ExploreCard = ({ data }: Gallery) => {
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
     >
-      {data?.map((item: any) => (
+      {data?.map((item: Gallery) => (
         <motion.div
           key={uuidv4()}
           className="h-80 md:h-96 relative rounded-3xl overflow-hidden md:even:mt-7"
@@ -62,7 +63,6 @@ const ExploreCard = ({ data }: Gallery) => {
             src={item.img}
             alt={item.alt}
             className="w-full h-full object-cover"
-            layout="responsive"
           />
         </motion.div>
       ))}

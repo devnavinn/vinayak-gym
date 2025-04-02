@@ -1,6 +1,7 @@
 import React from "react";
 import { v4 as uuidv4 } from "uuid";
 import Link from "next/link";
+import Image from "next/image";
 import { Anek_Bangla } from "next/font/google";
 const anek_bangla = Anek_Bangla({
   weight: ["400", "500", "600", "700"],
@@ -82,13 +83,13 @@ const Footer = () => {
       <div className="mx-auto w-full max-w-7xl p-4 py-6 lg:py-8 overflow-hidden">
         <div className="w-full flex flex-row justify-between">
           <Link href={`/`} className="flex items-center">
-            {/* <Image
-                width={32}
-                height={32}
-                src="/assets/white-logo.svg"
-                className="h-8 me-3"
-                alt="Crowplan Logo"
-              /> */}
+            <Image
+              width={100}
+              height={100}
+              src="/logo.jpeg"
+              className="mix-blend-multiply me-3"
+              alt="Vinayak Logo"
+            />
             <span
               className={`self-center text-2xl md:text-3xl text-secondaryBackground font-bold whitespace-nowrap ${anek_bangla.className}`}
             >

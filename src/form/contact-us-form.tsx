@@ -2,7 +2,7 @@
 import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { set, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { MoveUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { toast } from "@/components/ui/use-toast";
+import { toast } from "@/hooks/use-toast";
 
 const FormSchema = z.object({
   name: z.string().nonempty("Name is required"),
@@ -28,14 +28,14 @@ const FormSchema = z.object({
     .nonempty("Message is required"),
 });
 
-const ContactUsForm = ({ t }: any) => {
+const ContactUsForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
   });
 
-  function onSubmit(data: z.infer<typeof FormSchema>) {
+  function onSubmit() {
     if (formRef.current) {
       setIsSubmitting(true);
       emailjs
@@ -84,10 +84,10 @@ const ContactUsForm = ({ t }: any) => {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black font-medium">
-                  {t.label1}
+                  Your Name
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder={t.placeholder1} {...field} />
+                  <Input placeholder="Your Name" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -99,10 +99,10 @@ const ContactUsForm = ({ t }: any) => {
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-black font-medium">
-                  {t.label2}
+                  Your Email
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder={t.placeholder2} {...field} />
+                  <Input placeholder="your@gmail.com" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -115,10 +115,10 @@ const ContactUsForm = ({ t }: any) => {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-black font-medium">
-                {t.label3}
+                Your Topic
               </FormLabel>
               <FormControl>
-                <Input placeholder={t.placeholder3} {...field} />
+                <Input placeholder="Topic" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -129,10 +129,10 @@ const ContactUsForm = ({ t }: any) => {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t.label4}</FormLabel>
+              <FormLabel>Your Message</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder={t.placeholder4}
+                  placeholder="Type your message ..."
                   className="resize-none"
                   {...field}
                 />
@@ -142,7 +142,7 @@ const ContactUsForm = ({ t }: any) => {
           )}
         />
         <Button
-          className={`w-fit flex flex-row items-center bg-primary text-secondaryBackground ${
+          className={`mt-5 w-fit flex flex-row items-center bg-primary text-secondary Background ${
             isSubmitting
               ? " cursor-not-allowed animate-pulse pointer-events-none"
               : null
@@ -150,7 +150,7 @@ const ContactUsForm = ({ t }: any) => {
           disabled={isSubmitting}
           type="submit"
         >
-          {t.btn}{" "}
+          Submit{" "}
           <span className="ml-2">
             <MoveUpRight size={16} />
           </span>{" "}

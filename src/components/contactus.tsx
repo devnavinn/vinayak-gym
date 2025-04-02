@@ -3,7 +3,7 @@ import React from "react";
 import Image from "next/image";
 import ContactUsForm from "@/form/contact-us-form";
 import { motion } from "framer-motion";
-const Contactus = ({ t }: any) => {
+const Contactus = () => {
   return (
     <section
       id="contactus"
@@ -21,19 +21,19 @@ const Contactus = ({ t }: any) => {
       >
         <div className="flex flex-col ">
           <div className="max-w-xl">
-            <h1 className="text-primary text-sm tracking-wide  font-bold ">
-              {t.h1}
-            </h1>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl  font-semibold text-black my-5 leading-snug">
-              {t.h2}
-            </h1>
-            <p className=" text-base text-[#AAAAAA] py-5">{t.desc}</p>
+            <h4 className="text-primary text-sm tracking-wide  font-bold ">
+              CONTACT US
+            </h4>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl  font-semibold text-black my-5 leading-snug">
+              Push Your Limits – Let’s Connect!
+            </h2>
+            <p className=" text-base text-[#AAAAAA] py-5">{`Got questions about memberships, training programs, or personal coaching? We’re here to help! Reach out to us and take the first step toward your fitness goals. Whether you're a beginner or a pro, our team is ready to guide you on your journey. Let’s get stronger together!`}</p>
           </div>
-          <ContactUsForm t={t} />
+          <ContactUsForm />
         </div>
         <div className="flex-1 order-first md:order-last flex justify-center items-center">
           <Image
-            src="/assets/contact.png"
+            src="/contact.webp"
             alt="Contact Us"
             width={500}
             height={500}
