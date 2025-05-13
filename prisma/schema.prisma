@@ -1,0 +1,116 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // Change to "mysql" or "sqlite" if needed
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(uuid())
+  name      String
+  email     String  @unique
+  phone     String   @unique
+  password  String   // Store hashed passwords
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+}
+
+model Member {
+  id               String   @id @default(uuid())
+  firstName        String
+  surname          String
+  address          String
+  postcode         String? 
+  phone            String   @unique
+  dateOfBirth      DateTime
+  email            String?  @unique
+  age              Int
+  gender           Gender
+  weight           Float?
+  height           Float?
+  disability       Boolean  @default(false)
+  documents        String?  // Store file names or paths if needed
+  emergencyContact EmergencyContact?
+  membershipNumber String   @unique
+  paymentType      PaymentType
+  shift            String?  // Example: "Morning", "Evening"
+  inductionDate    DateTime @default(now())
+  subscription     Subscription[]
+  attendance       Attendance[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model EmergencyContact {
+  id          String @id @default(uuid())
+  memberId    String @unique
+  member      Member @relation(fields: [memberId], references: [id])
+  name        String
+  mobile      String
+  relationship String
+}
+
+model Subscription {
+  id            String   @id @default(uuid())
+  memberId      String   @unique
+  member        Member   @relation(fields: [memberId], references: [id])
+  plan          Plan     @default(BASIC)
+  startDate     DateTime @default(now())
+  endDate       DateTime
+  status        Status   @default(ACTIVE)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Attendance {
+  id         String   @id @default(uuid())
+  memberId   String
+  member     Member   @relation(fields: [memberId], references: [id])
+  date       DateTime @default(now())
+  status     AttendanceStatus @default(PRESENT) // Can be "PRESENT" or "ABSENT"
+  createdAt  DateTime @default(now())
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum PaymentType {
+  CASH
+  CARD
+  ONLINE
+  EMI
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum Plan {
+  BASIC
+  PREMIUM
+  VIP
+}
+
+enum Status {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+}

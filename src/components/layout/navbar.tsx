@@ -47,7 +47,9 @@ const Navbar = () => {
             </li>
           ))}
           <li>
-            <Button className="bg-primary text-white">Register</Button>
+            <Link href="/sign-in" className="w-full bg-primary ">
+              <Button variant="outline"> Sign</Button>
+            </Link>
           </li>
         </ul>
         <div className="lg:hidden">
@@ -97,7 +99,9 @@ const MobileMenu = ({ isOpen, setIsOpen }: MobileMenuProps) => {
           </ul>
           <SheetFooter>
             <SheetClose asChild>
-              <Button className="w-full bg-primary text-white">Register</Button>
+              <Link href="/sign-in" className="w-full bg-primar">
+                <Button variant="outline"> Sign</Button>
+              </Link>
             </SheetClose>
           </SheetFooter>
         </>
