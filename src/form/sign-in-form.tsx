@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 const formSchema = z.object({
   phone: z
     .string()
@@ -27,6 +28,7 @@ const formSchema = z.object({
 });
 
 export function SignInForm() {
+  const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -40,12 +42,14 @@ export function SignInForm() {
     // You can add your API logic here
     const res = await signIn("credentials", {
       phone: values.phone,
-      Password: values.password,
-      redirect: true,
+      password: values.password,
+      redirect: false,
       callbackUrl: "/dashboard",
     });
-
-    if (!res || res.error) {
+    console.log("res <<", res);
+    if (res?.ok) {
+      router.push(res.url || "/dashboard");
+    } else {
       toast.error("Invalid credentials");
     }
   };

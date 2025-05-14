@@ -16,7 +16,7 @@ datasource db {
 model Admin {
   id        String   @id @default(uuid())
   name      String
-  email     String  @unique
+  email     String?  @unique
   phone     String   @unique
   password  String   // Store hashed passwords
   role      Role     @default(ADMIN)
@@ -25,11 +25,11 @@ model Admin {
 
 model Member {
   id               String   @id @default(uuid())
-  firstName        String
-  surname          String
+  name             String
   address          String
   postcode         String? 
   phone            String   @unique
+  password  String   // Store hashed passwords
   dateOfBirth      DateTime
   email            String?  @unique
   age              Int
@@ -45,6 +45,7 @@ model Member {
   inductionDate    DateTime @default(now())
   subscription     Subscription[]
   attendance       Attendance[]
+  role              Role    @default(MEMBER)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 }
@@ -54,7 +55,7 @@ model EmergencyContact {
   memberId    String @unique
   member      Member @relation(fields: [memberId], references: [id])
   name        String
-  mobile      String
+  phone       String
   relationship String
 }
 
@@ -95,6 +96,7 @@ enum PaymentType {
 enum Role {
   ADMIN
   STAFF
+  MEMBER
 }
 
 enum Plan {

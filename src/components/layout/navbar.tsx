@@ -15,6 +15,7 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import Image from "next/image";
+import LoginButton from "../login-btn";
 const anek_bangla = Anek_Bangla({
   weight: ["400", "500", "600", "700"],
   style: ["normal"],
@@ -47,9 +48,7 @@ const Navbar = () => {
             </li>
           ))}
           <li>
-            <Link href="/sign-in" className="w-full bg-primary ">
-              <Button variant="outline"> Sign</Button>
-            </Link>
+            <LoginButton />
           </li>
         </ul>
         <div className="lg:hidden">

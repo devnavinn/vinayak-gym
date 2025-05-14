@@ -3,7 +3,7 @@ import { Montserrat } from "next/font/google";
 import "../styles/globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
-
+import { AuthProvider } from "@/components/providers/auth-provider";
 const montserrat = Montserrat({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -30,7 +30,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="min-h-screen">{children}</div>
+          <AuthProvider>
+            <div className="min-h-screen">{children}</div>
+          </AuthProvider>
         </ThemeProvider>
         <Toaster />
       </body>
