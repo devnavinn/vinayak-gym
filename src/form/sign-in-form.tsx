@@ -1,5 +1,6 @@
 "use client";
-import { signIn } from "next-auth/react";
+
+import { signIn, getSession } from "next-auth/react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+
 const formSchema = z.object({
   phone: z
     .string()
@@ -29,6 +31,7 @@ const formSchema = z.object({
 
 export function SignInForm() {
   const router = useRouter();
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -39,16 +42,24 @@ export function SignInForm() {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     console.log("🌐 Logging in with:", values);
-    // You can add your API logic here
+
     const res = await signIn("credentials", {
       phone: values.phone,
       password: values.password,
       redirect: false,
-      callbackUrl: "/dashboard",
     });
+
     console.log("res <<", res);
+
     if (res?.ok) {
-      router.push(res.url || "/dashboard");
+      const session = await getSession(); // ✅ use getSession, not useSession
+      const role = session?.user?.role;
+
+      if (role === "ADMIN") {
+        router.push("/admin/dashboard");
+      } else {
+        router.push("/dashboard");
+      }
     } else {
       toast.error("Invalid credentials");
     }

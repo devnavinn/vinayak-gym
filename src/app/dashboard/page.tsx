@@ -1,10 +1,16 @@
-import { getServerSession } from "next-auth";
-import { authOptions } from "../api/auth/[...nextauth]/route";
+import { getServerSession } from "next-auth/next";
 import { redirect } from "next/navigation";
+import { authOptions } from "@/lib/auth";
 
 export default async function UserDashboard() {
   const session = await getServerSession(authOptions);
-  if (!session) redirect("/login");
+
+  // Debug log - remove after confirming role
+  console.log("Session user role:", session?.user?.role);
+
+  if (!session || session.user.role?.toLowerCase() !== "member") {
+    redirect("/sign-in");
+  }
 
   return (
     <div className="p-6">

@@ -3,8 +3,10 @@ import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
 import type { NextAuthOptions } from "next-auth";
+
 export const authOptions: NextAuthOptions = {
     adapter: PrismaAdapter(prisma),
+
     providers: [
         CredentialsProvider({
             name: "Credentials",
@@ -19,7 +21,7 @@ export const authOptions: NextAuthOptions = {
                     return null;
                 }
 
-                console.log("Looking for user with phone:", phone, password);
+                // Try finding user in admin or member
                 const user =
                     (await prisma.admin.findUnique({ where: { phone } })) ||
                     (await prisma.member.findUnique({ where: { phone } }));
@@ -29,12 +31,11 @@ export const authOptions: NextAuthOptions = {
                     return null;
                 }
 
-                console.log("User found:", user);
-
                 const isValid = await bcrypt.compare(password, user.password);
-                console.log("Password valid?", isValid);
-
-                if (!isValid) return null;
+                if (!isValid) {
+                    console.log("Invalid password");
+                    return null;
+                }
 
                 return {
                     id: user.id,
@@ -45,9 +46,11 @@ export const authOptions: NextAuthOptions = {
             },
         }),
     ],
+
     pages: {
         signIn: "/sign-in",
     },
+
     callbacks: {
         async jwt({ token, user }) {
             if (user) {
@@ -65,8 +68,10 @@ export const authOptions: NextAuthOptions = {
             return session;
         },
     },
+
     session: {
-        strategy: "jwt" as const,
+        strategy: "jwt", // Using JWT for session strategy
     },
-    secret: process.env.NEXTAUTH_SECRET,
+
+    secret: process.env.NEXTAUTH_SECRET, // This must be set in your .env
 };
